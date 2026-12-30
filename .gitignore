@@ -1,0 +1,6 @@
+/target/
+*.jsonl
+!sample.jsonl
+*.report.*
+/watch.json
+/node_modules/

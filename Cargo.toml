@@ -1,0 +1,18 @@
+[package]
+name = "oathfern"
+version = "0.1.0"
+edition = "2024"
+description = "Trace literal instructions across Pi session branches and compactions"
+license = "MIT"
+repository = "https://github.com/HENGXINMAO/oathfern"
+
+[[bin]]
+name = "oathfern"
+path = "main.rs"
+
+[[test]]
+name = "command"
+path = "command.rs"
+
+[dependencies]
+serde_json = "1"

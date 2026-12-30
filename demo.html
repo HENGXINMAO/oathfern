@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Oathfern • Instruction history</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --paper: #f5f5ef;
+      --ink: #163e31;
+      --dim: #56685e;
+      --line: #d9ded4;
+      --snow: #fffefa;
+      --moss: #166949;
+      --fern: #b9e3ad;
+      --faint: #e4f1e5;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: Consolas, "Courier New", monospace;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        15px/1.45 "Segoe UI",
+        system-ui,
+        sans-serif;
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 14px;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--moss);
+      background: var(--faint);
+    }
+    :focus-visible {
+      outline: 3px solid #297cbd;
+      outline-offset: 2px;
+    }
+    button:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+    main,
+    nav {
+      max-width: 1360px;
+      padding: 0 5%;
+      margin: auto;
+    }
+    header {
+      background: #10392d;
+      color: white;
+    }
+    nav,
+    .bar,
+    .options,
+    .title,
+    .legend,
+    .pair,
+    .event,
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    nav {
+      height: 66px;
+    }
+    .brand {
+      font: 26px var(--serif);
+      letter-spacing: -0.7px;
+    }
+    .fill {
+      flex: 1;
+    }
+    .tag,
+    small,
+    .kicker,
+    footer,
+    .num {
+      font: 12px var(--mono);
+      letter-spacing: 0.05em;
+    }
+    .tag,
+    .kicker {
+      text-transform: uppercase;
+      font-weight: bold;
+      letter-spacing: 0.12em;
+    }
+    .tag {
+      color: var(--fern);
+    }
+    #save {
+      color: #fff;
+      border-color: #67917c;
+    }
+    #save:hover {
+      background: #285645;
+    }
+    .title {
+      position: relative;
+      overflow: hidden;
+      padding: 27px 0;
+    }
+    .title div {
+      position: relative;
+      z-index: 1;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font: clamp(34px, 4vw, 52px) / 1.14 var(--serif);
+      letter-spacing: -0.045em;
+    }
+    .title p,
+    .hint,
+    footer {
+      color: var(--dim);
+    }
+    .title p {
+      margin-top: 5px;
+    }
+    #fern {
+      position: absolute;
+      width: 340px;
+      top: 0;
+      right: 0;
+      opacity: 0.8;
+    }
+    .bar {
+      justify-content: space-between;
+      margin-bottom: 17px;
+      flex-wrap: wrap;
+    }
+    .options {
+      flex-wrap: wrap;
+    }
+    select {
+      max-width: 100%;
+      background: var(--snow);
+    }
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .legend {
+      font-size: 13px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pair {
+      gap: 6px;
+    }
+    .dot {
+      display: inline-grid;
+      place-items: center;
+      width: 16px;
+      height: 16px;
+      font: bold 13px var(--mono);
+      border-radius: 4px;
+    }
+    .user {
+      background: #d7efdd;
+      color: #0f5a39;
+    }
+    .custom {
+      background: #dde7fd;
+      color: #324c82;
+    }
+    .compact,
+    .branch {
+      background: #f9e8c5;
+      color: #79460b;
+    }
+    .missing {
+      background: #edeee9;
+      color: #5e655f;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 337px;
+      gap: 20px;
+      align-items: start;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--snow);
+    }
+    .tablebox {
+      overflow: auto;
+      padding: 0 14px 11px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 4px;
+      table-layout: fixed;
+    }
+    th {
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+      overflow-wrap: anywhere;
+      vertical-align: bottom;
+      padding: 10px 4px;
+    }
+    th:first-child {
+      width: 160px;
+      text-align: left;
+      color: var(--dim);
+      padding-left: 13px;
+    }
+    td {
+      padding: 3px 4px;
+      border: solid transparent;
+      border-width: 1px 0;
+      text-align: center;
+    }
+    td:first-child {
+      border-left-width: 1px;
+      border-radius: 7px 0 0 7px;
+      position: sticky;
+      left: 0;
+      background: var(--snow);
+      z-index: 1;
+    }
+    td:last-child {
+      border-right-width: 1px;
+      border-radius: 0 7px 7px 0;
+    }
+    tr[data-line] {
+      cursor: pointer;
+    }
+    tr.on td {
+      border-color: var(--moss);
+      background: #f1f8ed;
+    }
+    tr:hover td {
+      background: var(--faint);
+    }
+    .event {
+      border: 0;
+      padding: 0 6px;
+      font-weight: 600;
+      height: 32px;
+      gap: 9px;
+      width: 100%;
+    }
+    .num {
+      color: var(--dim);
+      letter-spacing: 0;
+    }
+    .event:before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #afbeb3;
+    }
+    .on .event:before {
+      background: var(--moss);
+      box-shadow: 0 0 0 3px #c1dfc7;
+    }
+    .cell {
+      font:
+        600 13px/32px "Segoe UI",
+        sans-serif;
+      border-radius: 5px;
+      display: block;
+    }
+    .loss {
+      box-shadow: inset 0 -3px #c35433;
+    }
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .hint {
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .underline {
+      border-bottom: 3px solid #c35433;
+    }
+    #detail {
+      padding: 22px;
+      background: #143f32;
+      color: white;
+    }
+    #detail .kicker {
+      color: var(--fern);
+    }
+    h2 {
+      font: 30px var(--serif);
+      margin: 10px 0 6px;
+    }
+    #detail p {
+      font-size: 14px;
+      color: #e2ede6;
+    }
+    #evidence {
+      padding: 5px 20px;
+    }
+    .rule {
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      gap: 6px;
+      overflow-wrap: anywhere;
+    }
+    .rule span {
+      padding: 3px 8px;
+      font: 12px var(--mono);
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .item {
+      padding: 13px 0;
+    }
+    .item + .item {
+      border-top: 1px solid var(--line);
+    }
+    .item p {
+      font-size: 13px;
+      margin-top: 5px;
+      color: var(--dim);
+    }
+    .link {
+      font-size: 13px;
+      text-decoration: underline;
+      padding: 0;
+      border: 0;
+      color: var(--moss);
+    }
+    h3 {
+      font-size: 15px;
+    }
+    .compare {
+      padding: 16px 20px;
+      background: #e8efe4;
+    }
+    .compare .pair {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+    .compare select {
+      padding: 5px;
+    }
+    #delta {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 0 32px;
+      margin-top: 26px;
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+    @media (max-width: 1040px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr) 295px;
+        gap: 12px;
+      }
+      main,
+      nav {
+        padding: 0 3%;
+      }
+      .tablebox {
+        padding: 0 6px 6px;
+      }
+      #fern {
+        width: 255px;
+        top: 5px;
+      }
+      th:first-child {
+        width: 142px;
+      }
+      .event {
+        gap: 5px;
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 100%;
+      }
+      #evidence {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 18px;
+      }
+      .item + .item {
+        border: 0;
+      }
+      .title p {
+        max-width: 65%;
+      }
+    }
+    @media (max-width: 650px) {
+      #fern,
+      .tag {
+        display: none;
+      }
+      .title p {
+        max-width: 100%;
+        font-size: 14px;
+      }
+      .title {
+        padding: 20px 0;
+      }
+      #evidence {
+        display: block;
+      }
+      .legend,
+      .options {
+        gap: 8px;
+      }
+      .legend {
+        font-size: 12px;
+      }
+      #save {
+        font-size: 13px;
+      }
+      nav {
+        gap: 6px;
+      }
+      .brand {
+        font-size: 23px;
+      }
+      .bar {
+        margin-bottom: 10px;
+      }
+      .foot {
+        padding: 10px;
+      }
+      .item + .item {
+        border-top: 1px solid var(--line);
+      }
+      th:first-child {
+        width: 115px;
+      }
+      .event {
+        font-size: 12px;
+        gap: 4px;
+        padding: 0 1px;
+      }
+      .event:before {
+        display: none;
+      }
+      .cell {
+        font-size: 12px;
+      }
+      .num {
+        font-size: 11px;
+      }
+      .tablebox {
+        padding: 0 3px;
+      }
+      td {
+        padding: 3px 2px;
+      }
+      select,
+      button {
+        font-size: 13px;
+        padding: 7px;
+      }
+      .panel {
+        border-radius: 8px;
+      }
+      .pair {
+        gap: 4px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <svg
+        width="32"
+        height="36"
+        viewBox="0 0 32 36"
+        fill="#c9f1ad"
+        aria-hidden="true"
+      >
+        <path
+          d="M15 34 Q12 17 25 3"
+          fill="none"
+          stroke="#c9f1ad"
+          stroke-width="2"
+        />
+        <path
+          d="M15 30Q3 30 2 19Q13 20 15 30M16 23Q4 19 8 10Q15 13 16 23M19 16Q12 8 16 4Q20 6 19 16M21 11Q20 1 30 1Q29 8 21 11M17 21Q20 10 31 12Q28 20 17 21M15 30Q19 21 30 22Q26 31 15 30"
+        />
+      </svg>
+      <span class="brand">Oathfern</span>
+      <div class="fill"></div>
+      <span class="tag">Offline / Pi v3</span
+      ><button id="save">↓ &nbsp;Export checkpoint</button>
+    </nav>
+  </header>
+  <main>
+    <section class="title">
+      <div>
+        <h1>Instruction history</h1>
+        <p>
+          Follow a requirement through edits, branch summaries and compaction.
+        </p>
+      </div>
+      <svg viewBox="0 0 340 146" aria-hidden="true" id="fern"></svg>
+    </section>
+    <div class="bar">
+      <div class="options">
+        <label for="tip">Branch</label
+        ><select id="tip"></select
+        ><button id="next">Next loss ↓</button>
+      </div>
+      <div class="legend">
+        <span class="pair"><i class="dot user">●</i>User</span
+        ><span class="pair"><i class="dot custom">+</i>Custom</span
+        ><span class="pair"><i class="dot compact">≈</i>Summary</span
+        ><span class="pair"><i class="dot missing">–</i>Missing</span>
+      </div>
+    </div>
+    <div class="grid">
+      <section class="panel">
+        <div
+          class="tablebox"
+          tabindex="0"
+          aria-label="Scrollable instruction history"
+        >
+          <table aria-label="Evidence by source line and rule">
+            <thead>
+              <tr id="head">
+                <th scope="col">Session line</th>
+              </tr>
+            </thead>
+            <tbody id="body"></tbody>
+          </table>
+        </div>
+        <div class="foot">
+          <p class="hint">
+            <span class="underline">Underline</span> marks a lost user match.
+          </p>
+          <div class="pair">
+            <button id="prev" aria-label="Previous page">←</button
+            ><small id="pages"></small
+            ><button id="more" aria-label="Next page">→</button>
+          </div>
+        </div>
+      </section>
+      <aside class="panel" aria-live="polite">
+        <div id="detail">
+          <div id="where" class="kicker"></div>
+          <h2 id="status"></h2>
+          <p id="summary"></p>
+        </div>
+        <div id="evidence"></div>
+        <div class="compare">
+          <div class="pair">
+            <h3>Compare with</h3>
+            <select id="reference" aria-label="Reference branch tip"></select>
+          </div>
+          <div id="delta"></div>
+        </div>
+      </aside>
+    </div>
+    <footer>
+      Exact, case-sensitive matches in selected text sources. A match does not
+      establish compliance. A missing phrase may have been paraphrased. The
+      report includes rule aliases and session structure. Inspect it before
+      sharing.
+    </footer>
+  </main>
+  <script type="application/json" id="data">
+    {"format":"oathfern/1","rows":[{"checkpoint":0,"hits":[["user",2,2],["user",2,2],["missing",0,0],["missing",0,0]],"keep":0,"kind":"user","line":2,"parent":0,"target":0},{"checkpoint":0,"hits":[["user",2,2],["user",2,2],["user",3,3],["user",3,3]],"keep":0,"kind":"user","line":3,"parent":2,"target":0},{"checkpoint":0,"hits":[["user",2,2],["user",2,2],["user",3,3],["user",3,3]],"keep":0,"kind":"assistant","line":4,"parent":3,"target":0},{"checkpoint":5,"hits":[["compact",5,5],["missing",0,0],["user",3,3],["user",3,3]],"keep":3,"kind":"compact","line":5,"parent":4,"target":0},{"checkpoint":5,"hits":[["compact",5,5],["missing",0,0],["missing",0,0],["user",3,6]],"keep":3,"kind":"replace","line":6,"parent":5,"target":3},{"checkpoint":5,"hits":[["compact",5,5],["custom",7,7],["missing",0,0],["user",3,6]],"keep":3,"kind":"custom","line":7,"parent":6,"target":0},{"checkpoint":5,"hits":[["user",8,8],["user",8,8],["missing",0,0],["user",3,6]],"keep":3,"kind":"user","line":8,"parent":7,"target":0},{"checkpoint":5,"hits":[["user",8,8],["user",8,8],["user",9,9],["user",3,6]],"keep":3,"kind":"user","line":9,"parent":8,"target":0},{"checkpoint":0,"hits":[["user",2,2],["user",2,2],["user",3,3],["user",3,3]],"keep":0,"kind":"branch","line":10,"parent":4,"target":0},{"checkpoint":0,"hits":[["user",2,2],["user",2,2],["missing",0,0],["missing",0,0]],"keep":0,"kind":"omit","line":11,"parent":10,"target":3},{"checkpoint":0,"hits":[["user",2,2],["user",2,2],["user",12,12],["user",12,12]],"keep":0,"kind":"user","line":12,"parent":11,"target":0},{"checkpoint":13,"hits":[["missing",0,0],["compact",13,13],["missing",0,0],["compact",13,13]],"keep":13,"kind":"compact","line":13,"parent":12,"target":0},{"checkpoint":13,"hits":[["missing",0,0],["compact",13,13],["missing",0,0],["compact",13,13]],"keep":13,"kind":"user","line":14,"parent":13,"target":0},{"checkpoint":0,"hits":[["user",2,15],["missing",0,0],["user",3,3],["user",3,3]],"keep":0,"kind":"replace","line":15,"parent":4,"target":2},{"checkpoint":0,"hits":[["user",2,15],["missing",0,0],["user",3,3],["user",3,3]],"keep":0,"kind":"user","line":16,"parent":15,"target":0}],"rules":["Air gap","Source credits","Image budget","Language"]}
+  </script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      el = (tag, text, cls) => {
+        const n = document.createElement(tag);
+        n.textContent = text;
+        if (cls) n.className = cls;
+        return n;
+      };
+    const { rows, rules } = JSON.parse($("data").textContent),
+      get = (line) => rows[line - 2];
+    const parents = new Set(rows.map((r) => r.parent)),
+      tips = rows.filter((r) => !parents.has(r.line));
+    const kinds = {
+      user: "User",
+      assistant: "Assistant",
+      system: "System",
+      tool: "Tool",
+      branch: "Branch",
+      compact: "Compact",
+      custom: "Custom",
+      meta: "Metadata",
+      omit: "Omit",
+      replace: "Replace",
+      other: "Other",
+    };
+    const label = {
+      user: "User",
+      custom: "Custom",
+      branch: "Summary",
+      compact: "Summary",
+      missing: "Missing",
+    };
+    const pad = (n) => String(n).padStart(2, "0");
+    let path = [],
+      losses = [],
+      selected,
+      offset = 0;
+    const size = 10;
+    for (const row of tips) {
+      for (const name of ["tip", "reference"])
+        $(name).add(new Option("Tip L" + pad(row.line), row.line));
+    }
+    for (const rule of rules) $("head").append(el("th", rule));
+    document.querySelector("table").style.minWidth =
+      130 + rules.length * 78 + "px";
+    const changed = (r, i) =>
+      r.parent &&
+      get(r.parent).hits[i][0] === "user" &&
+      r.hits[i][0] !== "user";
+    function compare() {
+      const other = get(Number($("reference").value));
+      const diff = [];
+      selected.hits.forEach(([kind, where, via], i) => {
+        const [k, w, v] = other.hits[i];
+        if (k !== kind || w !== where || v !== via) {
+          const show = (a, b, c) =>
+            label[a] +
+            (b ? " L" + b + (c !== b ? " (edit " + c + ")" : "") : "");
+          diff.push(
+            rules[i] + " · " + show(kind, where, via) + " → " + show(k, w, v),
+          );
+        }
+      });
+      $("delta").replaceChildren(
+        ...(diff.length ? diff : ["Same evidence for every rule."]).map((t) =>
+          el("div", t),
+        ),
+      );
+    }
+    function show(r) {
+      selected = r;
+      $("where").textContent = "Line " + pad(r.line) + " / " + kinds[r.kind];
+      const n = r.hits.filter((h) => h[0] === "user").length;
+      $("status").textContent = n + " of " + rules.length + " in user text";
+      $("summary").textContent = r.target
+        ? "Changes the contribution from L" + r.target + "."
+        : r.kind === "compact"
+          ? r.keep === r.line
+            ? "No older entries retained."
+            : "Keeps earlier entries from L" + r.keep + "."
+          : r.checkpoint
+            ? "Latest compaction at L" + r.checkpoint + "."
+            : "No compaction on this path.";
+      $("evidence").replaceChildren();
+      r.hits.forEach(([k, l, v], i) => {
+        const item = el("div", "", "item"),
+          title = el("div", rules[i], "rule"),
+          p = el("p", "");
+        title.append(el("span", label[k], k));
+        item.append(title, p);
+        if (!l) p.textContent = "No literal match here.";
+        else {
+          p.textContent =
+            {
+              compact: "Compaction",
+              branch: "Branch summary",
+              user: "User entry",
+              custom: "Injected message",
+            }[k] + " at ";
+          const link = (x) => {
+            const b = el("button", "L" + x, "link");
+            b.onclick = () => go(get(x));
+            return b;
+          };
+          p.append(link(l));
+          if (v !== l) p.append(" · edited at ", link(v));
+        }
+        if (changed(r, i)) p.append(" Lost user match.");
+        $("evidence").append(item);
+      });
+      for (const tr of $("body").rows) {
+        const on = Number(tr.dataset.line) === r.line;
+        tr.classList.toggle("on", on);
+        tr.querySelector("button").setAttribute("aria-pressed", String(on));
+      }
+      compare();
+    }
+    function render() {
+      $("body").replaceChildren();
+      for (const r of path.slice(offset, offset + size)) {
+        const tr = el("tr", ""),
+          td = el("td", ""),
+          button = el("button", "", "event");
+        button.append(el("span", pad(r.line), "num"), kinds[r.kind]);
+        td.append(button);
+        tr.append(td);
+        tr.dataset.line = r.line;
+        tr.onclick = () => show(r);
+        r.hits.forEach(([k, l], i) => {
+          const cell = el("td", ""),
+            mark = el(
+              "span",
+              label[k],
+              "cell " + k + (changed(r, i) ? " loss" : ""),
+            );
+          mark.title = rules[i] + " • " + (l ? k + " L" + l : "absent");
+          cell.append(mark);
+          tr.append(cell);
+        });
+        $("body").append(tr);
+      }
+      $("prev").disabled = !offset;
+      $("more").disabled = offset + size >= path.length;
+      $("pages").textContent =
+        offset +
+        1 +
+        "–" +
+        Math.min(path.length, offset + size) +
+        " / " +
+        path.length;
+    }
+    function go(r) {
+      const page = Math.floor(path.indexOf(r) / size) * size;
+      if (page !== offset) {
+        offset = page;
+        render();
+      }
+      show(r);
+    }
+    function choose() {
+      let n = Number($("tip").value);
+      path = [];
+      while (n) {
+        path.push(get(n));
+        n = get(n).parent;
+      }
+      path.reverse();
+      losses = path.filter((r) => r.hits.some((_, i) => changed(r, i)));
+      $("next").disabled = !losses.length;
+      offset = -1;
+      go(losses[0] || path.at(-1));
+    }
+    $("next").onclick = () =>
+      go(losses.find((r) => r.line > selected.line) || losses[0]);
+    $("tip").onchange = choose;
+    $("reference").onchange = compare;
+    $("prev").onclick = () => go(path[offset - size]);
+    $("more").onclick = () => go(path[offset + size]);
+    $("save").onclick = () => {
+      const a = el("a", ""),
+        json = JSON.stringify(
+          {
+            rules,
+            row: selected,
+            pass: selected.hits.every((h) => h[0] === "user"),
+          },
+          null,
+          2,
+        );
+      a.href = URL.createObjectURL(
+        new Blob([json], { type: "application/json" }),
+      );
+      a.download = "oathfern-L" + selected.line + ".json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    };
+    $("reference").selectedIndex = tips.length > 1 ? 1 : 0;
+    choose();
+    const fern = $("fern");
+    function draw(d, fill, stroke = "none") {
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      for (const [k, v] of Object.entries({ d, fill, stroke }))
+        p.setAttribute(k, v);
+      fern.append(p);
+    }
+    draw("M8 151 Q128 32 327 20", "none", "#5d8568");
+    for (let j = 1; j < 24; j++) {
+      const t = j / 24,
+        x = 8 + 240 * t + 79 * t * t,
+        y = 151 - 238 * t + 107 * t * t;
+      const len = (1 - t) * 50 + 10;
+      for (const s of [-1, 1]) {
+        const a =
+            Math.atan2(-238 + 214 * t, 240 + 158 * t) + s * (0.97 - 0.35 * t),
+          u = len * Math.cos(a),
+          v = len * Math.sin(a);
+        const p = (m, n) => [x + u * m - v * n, y + v * m + u * n].join(" ");
+        draw(
+          "M" +
+            p(0, 0) +
+            " Q" +
+            p(0.41, 0.24) +
+            " " +
+            p(1, 0.08) +
+            " Q" +
+            p(0.46, -0.14) +
+            " " +
+            p(0, 0),
+          j % 3 === 0 ? "#5b8b68" : s === 1 ? "#87a58a" : "#3b7958",
+        );
+      }
+    }
+  </script>
+</html>

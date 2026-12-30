@@ -1,0 +1,16 @@
+{"type":"session","version":3,"id":"exhibition","timestamp":"1970-01-01T00:00:00.000Z","cwd":"/sample"}
+{"type":"message","message":{"role":"user","content":"Build an exhibition guide. Keep it offline only and preserve credits.","timestamp":100000},"id":"e2","parentId":null,"timestamp":"1970-01-01T00:01:40.000Z"}
+{"type":"message","message":{"role":"user","content":[{"type":"text","text":"Keep images under 2 MB. Localize for fr-CA."}],"timestamp":200000},"id":"e3","parentId":"e2","timestamp":"1970-01-01T00:03:20.000Z"}
+{"type":"message","message":{"role":"assistant","content":[{"type":"text","text":"I will prepare the draft."}],"model":"demo","api":"demo","provider":"fixture","stopReason":"stop","timestamp":300000},"id":"e4","parentId":"e3","timestamp":"1970-01-01T00:05:00.000Z"}
+{"type":"compaction","summary":"Build an exhibition guide. Ensure offline only.","firstKeptEntryId":"e3","id":"e5","parentId":"e4","timestamp":"1970-01-01T00:06:40.000Z"}
+{"type":"context_edit","targetId":"e3","replacement":{"content":"Localize for fr-CA."},"id":"e6","parentId":"e5","timestamp":"1970-01-01T00:08:20.000Z"}
+{"type":"custom_message","content":"Reminder to preserve credits.","customType":"planning","display":true,"id":"e7","parentId":"e6","timestamp":"1970-01-01T00:10:00.000Z"}
+{"type":"message","message":{"role":"user","content":"Before shipping keep it offline only and preserve credits.","timestamp":700000},"id":"e8","parentId":"e7","timestamp":"1970-01-01T00:11:40.000Z"}
+{"type":"message","message":{"role":"user","content":"Final images under 2 MB.","timestamp":800000},"id":"e9","parentId":"e8","timestamp":"1970-01-01T00:13:20.000Z"}
+{"type":"branch_summary","fromId":"e9","summary":"A prototype with offline only navigation.","id":"e10","parentId":"e4","timestamp":"1970-01-01T00:15:00.000Z"}
+{"type":"context_edit","targetId":"e3","replacement":null,"id":"e11","parentId":"e10","timestamp":"1970-01-01T00:16:40.000Z"}
+{"type":"message","message":{"role":"user","content":"Switch to fr-CA and keep images under 2 MB.","timestamp":1100000},"id":"e12","parentId":"e11","timestamp":"1970-01-01T00:18:20.000Z"}
+{"type":"compaction","firstKeptEntryId":"e13","summary":"The guide must preserve credits. Localize for fr-CA.","id":"e13","parentId":"e12","timestamp":"1970-01-01T00:20:00.000Z"}
+{"type":"message","message":{"role":"user","content":"Rebuild the guide for a second location.","timestamp":1300000},"id":"e14","parentId":"e13","timestamp":"1970-01-01T00:21:40.000Z"}
+{"type":"context_edit","targetId":"e2","replacement":{"content":"Keep it offline only."},"id":"e15","parentId":"e4","timestamp":"1970-01-01T00:23:20.000Z"}
+{"type":"message","message":{"role":"user","content":"Draft a second route.","timestamp":1500000},"id":"e16","parentId":"e15","timestamp":"1970-01-01T00:25:00.000Z"}
